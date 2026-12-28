@@ -661,6 +661,11 @@ body:has(.estreno-ancho) .barra::before { opacity: 0; }
 .estreno-ancho .toma-real, .estreno-ancho.fija img { width: 100%; max-height: calc(100svh - var(--cima) - 60px); border-radius: 0; object-fit: cover; }
 .estreno-ancho.fija img { height: auto; aspect-ratio: 2200 / 1054; }
 .estreno-ancho figcaption { padding-inline: max(var(--margen), (100% - var(--ancho)) / 2); }
+.tercios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 0; padding: 0; list-style: none; }
+.tercios li { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 4px 10px; padding-right: 8px; font-weight: 500; line-height: 1.3; }
+.tercios + figcaption { flex-wrap: nowrap; }
+.estreno-ancho .tercios li { padding-left: 14px; }
+.estreno-ancho .tercios li:first-child { padding-left: var(--margen); }
 .titulo-pagina.tras-video { padding-top: clamp(32px, 6vh, 64px); }
 .tras-video h1 { max-width: 18ch; font-size: clamp(40px, 6vw, 88px); }
 .tras-video .cifras { margin-top: 48px; }
@@ -668,6 +673,7 @@ body:has(.estreno-ancho) .barra::before { opacity: 0; }
 .dicho .sello { margin-top: 14px; }
 .dicho .acciones .sello { margin-top: 0; }
 .dos > div > .sello { margin-top: 14px; }
+@media (max-width: 800px) { .toma-real[style*='2176 / 1200'] { aspect-ratio: 1096 / 746; } .tercios { font-size: 15px; } .estreno-ancho .tercios li { padding-left: 8px; } .estreno-ancho .tercios li:first-child { padding-left: 12px; } }
 @media (max-width: 800px) { .estreno-ancho [style*='1600 / 900']:has(source) { aspect-ratio: 1; } .estreno-ancho.fija img { aspect-ratio: 900 / 920; } }
 
 .aeronave { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
@@ -678,7 +684,7 @@ body:has(.estreno-ancho) .barra::before { opacity: 0; }
 .tabla dd { font-weight: 500; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .evolucion { display: grid; grid-template-columns: 1.345fr 1.187fr; gap: 24px; align-items: start; }
 .evolucion figure > figcaption { min-height: 44px; display: flex; align-items: center; gap: 0 4px; margin-top: 4px; }
-.junto { display: grid; grid-template-columns: 1.778fr 1.295fr; gap: 24px; margin-bottom: clamp(32px, 6vh, 64px); align-items: start; }
+.junto { display: grid; grid-template-columns: 1.813fr 1.295fr; gap: 24px; margin-bottom: clamp(32px, 6vh, 64px); align-items: start; }
 .estampa img { width: 100%; max-height: 84svh; object-fit: cover; }
 .taller-real { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 24px; align-items: start; }
 .taller-real .clip :is(img, video) { border-radius: var(--r3); object-fit: cover; }

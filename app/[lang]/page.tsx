@@ -6,10 +6,10 @@ import { Contacts, Figures, JsonLd, statusLine } from "@/components/blocks";
 import { Grip } from "@/components/grip";
 import { HeroName } from "@/components/hero-name";
 import { Icon } from "@/components/icons";
-import { Loop } from "@/components/loop";
 import { Player } from "@/components/player";
 import { Tag } from "@/components/shots";
 import { ToolGrid } from "@/components/tools";
+import { Triple } from "@/components/triple";
 import { MissionView } from "@/components/twin";
 import { sitio } from "@/config/montyforge";
 import { Project, projects, sections } from "@/lib/content";
@@ -110,17 +110,7 @@ const CHAPTERS: Record<string, (props: { p: Project }) => React.ReactNode> = {
       <div className="contenido">
         <Head p={p} />
         <div className="junto">
-          <Loop
-            src="/p/autonomous-uav/flight.mp4"
-            small="/p/autonomous-uav/flight-s.mp4"
-            poster="/p/autonomous-uav/flight.webp"
-            posterSmall="/p/autonomous-uav/flight-s.webp"
-            width={1600}
-            height={900}
-            alt={t("The real drone flying over a dry field, with hills behind")}
-          >
-            <Tag is="Footage" />
-          </Loop>
+          <Triple />
           <figure>
             <Image src="/p/autonomous-uav/quarter.webp" alt={t("Render of the drone from the front left")} width={1800} height={1390} sizes="(max-width: 800px) 100vw, 560px" />
             <figcaption>

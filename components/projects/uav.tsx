@@ -2,10 +2,10 @@ import { Project } from "@/lib/content";
 
 import { Figures, statusLine } from "../blocks";
 import { Clip } from "../clip";
-import { Loop } from "../loop";
 import { Model } from "../model";
 import { Data, Pair } from "../record";
 import { Shot, Shots, Tag } from "../shots";
+import { Triple } from "../triple";
 import { AssemblyView, MissionView, SticksView } from "../twin";
 import { t } from "@/lib/texto";
 
@@ -26,18 +26,7 @@ export function Uav({ p, children }: { p: Project; children?: React.ReactNode })
   return (
     <>
       <div className="estreno-ancho">
-        <Loop
-          src="/p/autonomous-uav/flight.mp4"
-          small="/p/autonomous-uav/flight-s.mp4"
-          poster="/p/autonomous-uav/flight.webp"
-          posterSmall="/p/autonomous-uav/flight-s.webp"
-          width={1600}
-          height={900}
-          alt={t("The real drone flying over a dry field, with hills behind")}
-          first
-        >
-          <Tag is="Footage" /> <span>{t("Test flight, 31 August 2025.")}</span>
-        </Loop>
+        <Triple first />
       </div>
 
       <header className="contenido titulo-pagina tras-video">

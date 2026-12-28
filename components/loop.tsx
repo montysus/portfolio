@@ -15,6 +15,8 @@ type Props = {
   alt: string;
   /** Es lo primero de la página: la foto va delante y el video espera a que esté pintada. */
   first?: boolean;
+  /** Rótulos pegados al borde de abajo del video, antes del pie. */
+  under?: React.ReactNode;
   /** Pie: etiqueta, texto y otros botones. */
   children?: React.ReactNode;
 };
@@ -23,7 +25,7 @@ type Props = {
  * Video en bucle y sin sonido. Se descarga cuando va a verse, se para al salir de pantalla
  * y con «reducir movimiento» o ahorro de datos queda su foto, con el botón para ponerlo en marcha.
  */
-export function Loop({ src, small, poster, posterSmall, width, height, alt, first, children }: Props) {
+export function Loop({ src, small, poster, posterSmall, width, height, alt, first, under, children }: Props) {
   const { t } = useT();
   const ref = useRef<HTMLVideoElement>(null);
   const mine = useRef(false); // lo paro la persona: no se arranca solo
@@ -96,6 +98,7 @@ export function Loop({ src, small, poster, posterSmall, width, height, alt, firs
           onPause={() => setOn(false)}
         />
       </div>
+      {under}
       <figcaption>
         <button
           type="button"
