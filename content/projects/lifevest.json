@@ -1,0 +1,127 @@
+{
+  "slug": "lifevest",
+  "title": "Life Vest Deployment System",
+  "status": "in-use",
+  "visibility": "published",
+  "owner": "shared",
+  "license": "All rights reserved",
+  "dates": {
+    "start": "2023",
+    "end": null
+  },
+  "order": 1,
+  "featured": true,
+  "role": "Release system design and field deployment",
+  "collaborators": [
+    "AEROMEDIA"
+  ],
+  "tagline": "A drone system that delivers a life vest to a swimmer in distress.",
+  "summary": "Inflatable life vests released from drones over the beaches of Fuengirola and Mijas, developed with AEROMEDIA.",
+  "cover": {
+    "src": "/p/lifevest/card.webp",
+    "alt": "The whole drone in flight with a rolled yellow life vest under it",
+    "width": 1600,
+    "height": 1333,
+    "kind": "photo"
+  },
+  "keyFigures": [
+    {
+      "value": "3",
+      "label": "flights of the service released a life vest, summer 2026",
+      "source": {
+        "label": "AEROMEDIA",
+        "url": "https://aeromedia.es/vigilancia-playas-drones-verano-2026/"
+      }
+    },
+    {
+      "value": "9",
+      "label": "rescue missions by the service, June and July 2026",
+      "source": {
+        "label": "Ayuntamiento de Fuengirola",
+        "url": "https://www.fuengirola.es/el-servicio-de-aerovigilancia-con-drones-de-las-playas-de-fuengirola-realizo-nueve-misiones-de-rescate-durante-los-meses-de-junio-y-julio/"
+      }
+    },
+    {
+      "value": "4,580",
+      "label": "drone missions by the whole beach service, summer 2026",
+      "source": {
+        "label": "AEROMEDIA",
+        "url": "https://aeromedia.es/vigilancia-playas-drones-verano-2026/"
+      }
+    }
+  ],
+  "problem": "A lifeguard has to swim out to a person in distress. A drone flies there directly and delivers a flotation aid.",
+  "contribution": "Development of the release system with AEROMEDIA: the unit that carries the vest under the drone and releases it on command.",
+  "how": [
+    {
+      "title": "Spot",
+      "text": "The coast is monitored through the drone’s camera."
+    },
+    {
+      "title": "Reach",
+      "text": "The drone flies directly to the swimmer."
+    },
+    {
+      "title": "Release",
+      "text": "A pin frees the buckle, the elastic strap opens and the vest drops."
+    },
+    {
+      "title": "Float",
+      "text": "The vest inflates on contact with the water."
+    }
+  ],
+  "results": {
+    "text": "The system operates within Fuengirola’s beach drone service. The figures cover the whole service, not only the vest."
+  },
+  "videos": [
+    {
+      "src": "/p/lifevest/film.mp4",
+      "poster": "/p/lifevest/hover.webp",
+      "title": "Watch the film",
+      "width": 1600,
+      "height": 900,
+      "name": "Life vest film"
+    }
+  ],
+  "quote": {
+    "text": "Hace ocho años, fuimos pioneros en incorporar drones para auxiliar al servicio de salvamento y socorrismo de nuestras playas.",
+    "lang": "es",
+    "translation": "Eight years ago we were pioneers in bringing drones in to support the lifeguard service on our beaches.",
+    "author": "Ana María Mula, Mayor of Fuengirola, 2025",
+    "url": "https://www.fuengirola.es/el-servicio-de-aerovigilancia-con-drones-de-las-playas-de-fuengirola-realizo-seis-misiones-de-rescate-durante-el-pasado-mes-de-julio/"
+  },
+  "press": [
+    {
+      "outlet": "Canal Sur",
+      "date": "2025-08",
+      "lang": "es",
+      "title": "Las playas de Fuengirola, las más seguras a vista de dron",
+      "translation": "Fuengirola's beaches, the safest seen from a drone",
+      "url": "https://www.canalsur.es/noticias/andalucia/malaga/las-playas-de-fuengirola-las-mas-seguras-a-vista-de-dron/2188146.html"
+    },
+    {
+      "outlet": "Cuatro",
+      "date": "2025-08",
+      "lang": "es",
+      "title": "Fuengirola, pionera en usar drones para vigilar las playas: salvan a seis personas en tan solo en 15 días",
+      "translation": "Fuengirola pioneers drones over its beaches: six people saved in 15 days",
+      "url": "https://www.cuatro.com/noticias/sociedad/20250807/fuengirola-pionera-usar-drones-vigilar-playas-rescates_18_016320147.html"
+    },
+    {
+      "outlet": "Ayuntamiento de Fuengirola",
+      "date": "2025-08",
+      "lang": "es",
+      "title": "El servicio de aerovigilancia con drones de las playas de Fuengirola realizó seis misiones de rescate durante el pasado mes de julio",
+      "translation": "Fuengirola's drone service carried out six rescue missions in July",
+      "url": "https://www.fuengirola.es/el-servicio-de-aerovigilancia-con-drones-de-las-playas-de-fuengirola-realizo-seis-misiones-de-rescate-durante-el-pasado-mes-de-julio/"
+    },
+    {
+      "outlet": "Ayuntamiento de Fuengirola",
+      "date": "2024-08",
+      "lang": "es",
+      "title": "El servicio de aerovigilancia con drones de las playas de Fuengirola realizó más de 2.600 misiones entre junio y julio",
+      "translation": "More than 2,600 drone missions over Fuengirola's beaches in June and July",
+      "url": "https://www.fuengirola.es/el-servicio-de-aerovigilancia-con-drones-de-las-playas-de-fuengirola-realizo-mas-de-2-600-misiones-entre-junio-y-julio/"
+    }
+  ]
+}

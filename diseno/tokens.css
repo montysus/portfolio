@@ -1,0 +1,11 @@
+/* Montyforge: variables de diseño. Fuente única para montyforge.com y Montyforge Cloud.
+   Editar solo aquí y ejecutar `node diseno/sincronizar.mjs` para llevarlo a la nube. */
+:root {
+  --fondo: #0a0a0a; --alto: #141414; --alto2: #1d1d1d; --linea: #222; --linea2: #333;
+  --texto: #fafafa; --suave: #999; --tenue: #5c5c5c;
+  --inverso: #fafafa; --sobre-inverso: #0a0a0a; --velo: rgba(0, 0, 0, .6);
+  --r1: 6px; --r2: 10px; --r3: 16px;
+  --t1: 120ms; --t2: 220ms; --t3: 300ms; --t4: 420ms;
+  --entra: cubic-bezier(.2, .8, .2, 1); --cambia: cubic-bezier(.4, 0, .6, 1);
+  color-scheme: dark;
+}

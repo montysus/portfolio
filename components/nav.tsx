@@ -1,110 +1,101 @@
 "use client";
 
-import { useState } from "react";
-
-import { Menu, X } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { bare } from "@/lib/idioma";
 
-import ThemeToggle from "./theme-toggle";
+import { Icon, Mark, Word } from "./icons";
+import { Langs, Link, useT } from "./idioma";
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
+type Item = { href: string; label: string };
 
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/work", label: "Work" },
-  ];
+/** Barra mínima. En móvil, menú a pantalla completa (popover: funciona también sin JavaScript). */
+export function Nav({ items }: { items: Item[] }) {
+  const { t } = useT();
+  const path = bare(usePathname());
+  const menu = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [tone, setTone] = useState<string>(); // fondo de la seccion clara que hay debajo; vacio si es oscura
+  const current = (href: string) =>
+    path === href || path.startsWith(`${href}/`) ? "page" : undefined;
+
+  useEffect(() => {
+    const lit = [...document.querySelectorAll<HTMLElement>("main .claro")];
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const under = lit.find((el) => {
+        const b = el.getBoundingClientRect();
+        return b.top <= 32 && b.bottom > 32;
+      });
+      setTone(under ? getComputedStyle(under).getPropertyValue("--barra").trim() : "");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [path]);
+
+  useEffect(() => {
+    const el = menu.current;
+    if (el?.matches(":popover-open")) el.hidePopover();
+  }, [path]);
+
+  useEffect(() => {
+    const el = menu.current;
+    if (!el) return;
+    // Con el menú abierto, lo de detrás no recibe el foco.
+    const onToggle = () => {
+      const open = el.matches(":popover-open");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      document
+        .querySelectorAll<HTMLElement>("main, footer, .barra > .marca, .abre-menu")
+        .forEach((n) => (n.inert = open));
+    };
+    el.addEventListener("toggle", onToggle);
+    return () => el.removeEventListener("toggle", onToggle);
+  }, []);
+
+  const links = [...items, { href: "/cloud", label: "Montyforge Cloud" }];
+  const list = (
+    <ul>
+      {links.map((i) => (
+        <li key={i.href} className={i.href === "/cloud" ? "nube" : undefined}>
+          <Link href={i.href} aria-current={current(i.href)}>
+            {i.href === "/cloud" && <Icon name="lock" />}
+            <span>{i.label}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
-    <nav className="fixed z-50 w-full border-b border-[#222222] bg-[#0a0a0a]/75 backdrop-blur-lg">
-      <div className="mx-auto max-w-7xl px-12 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <Link href="/" className="group flex items-center gap-3">
-              <Image
-                src="/logo.png"
-                alt="MontyForge"
-                width={32}
-                height={32}
-                className="size-7 drop-shadow-lg"
-              />
-              <div className="flex flex-col leading-tight">
-                <span className="text-sm font-semibold text-[#f5f5f5]">
-                  MontyForge
-                </span>
-                <span className="font-mono text-[10px] tracking-wider text-[#999999]">
-                  by Antonio Montero
-                </span>
-              </div>
-            </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden items-center space-x-6 md:flex">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-sm transition-colors duration-200",
-                  pathname === link.href
-                    ? "font-medium text-[#f5f5f5]"
-                    : "text-[#999999] hover:text-[#f5f5f5]",
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <button className="border border-[#333333] px-4 py-2 text-sm text-[#f5f5f5] transition-all hover:bg-[#f5f5f5] hover:text-[#0a0a0a]">
-              Get in touch
-            </button>
-          </div>
-
-          {/* Mobile Navigation Button */}
-          <div className="flex items-center gap-4 md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-[#f5f5f5] transition-transform duration-200 hover:scale-110 focus:outline-none"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+    <>
+      <nav className="barra" aria-label={t("Main")} data-bajada={scrolled || undefined} data-tono={tone === undefined ? undefined : tone ? "claro" : "oscuro"} style={tone ? ({ "--fondo": tone } as React.CSSProperties) : undefined}>
+        <Link href="/" className="marca" aria-label={t("Montyforge, home")}>
+          <Mark />
+          <Word />
+        </Link>
+        {list}
+        <Langs />
+        <button type="button" className="abre-menu" popoverTarget="menu" aria-label={t("Open menu")}>
+          <Icon name="menu" />
+        </button>
+      </nav>
+      <div ref={menu} id="menu" popover="auto" className="menu">
+        <div className="alto">
+          <Link href="/" className="marca" aria-label={t("Montyforge, home")}>
+            <Mark />
+            <Word />
+          </Link>
+          <button type="button" className="redondo" popoverTarget="menu" popoverTargetAction="hide" aria-label={t("Close menu")}>
+            <Icon name="close" />
+          </button>
         </div>
+        <nav aria-label={t("Menu")} style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          {list}
+        </nav>
       </div>
-
-      {/* Mobile Navigation Menu */}
-      <div
-        className={cn(
-          "overflow-hidden transition-all duration-300 ease-in-out md:hidden",
-          isOpen ? "max-h-64" : "max-h-0",
-        )}
-      >
-        <div className="space-y-1 border-t border-[#222222] bg-[#0a0a0a]/80 px-12 pb-3 pt-2 backdrop-blur-sm">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "block px-3 py-2 text-sm transition-all duration-300",
-                pathname === link.href
-                  ? "translate-x-2 font-medium text-[#f5f5f5]"
-                  : "text-[#999999] hover:translate-x-2 hover:text-[#f5f5f5]",
-              )}
-              onClick={() => setIsOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-    </nav>
+    </>
   );
 }

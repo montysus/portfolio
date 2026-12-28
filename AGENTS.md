@@ -1,36 +1,26 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+Montyforge public site: Next.js 16 (App Router), static, plain CSS. No database and no server of our own.
 
-This repository is a Next.js 16 application using the App Router. Routes live in `app/`, shared UI components in `components/`, utilities in `lib/`, and metadata/configuration in `config/`. Global styles are in `app/styles/globals.css`; Tailwind configuration is in `tailwind.config.ts`.
+## Structure
 
-Static assets for the Next app belong in `public/`. The `site/` directory contains standalone exported HTML pages and media assets, while `montyforge/` contains design notes, uploads, and source brand materials.
+- `content/projects/<slug>.json`: one card per published project. It is validated at build time; an incomplete card stops the build.
+- `app/` routes, `components/` UI, `lib/content.ts` the card model and its rules, `config/montyforge.ts` contact and links.
+- `diseno/tokens.css` and `diseno/marca/`: the single source of colour, type, radius and motion. `app/globals.css` imports it.
+- `public/p/<slug>/`: media of each project, already resized and without metadata.
+- `scripts/github.mjs`: refreshes `content/github.json` before each build and keeps the last copy if GitHub fails.
+- `scripts/publicar.mjs`: applies or withdraws a package prepared by the publisher (card plus media). It only touches files it created.
 
-## Build, Test, and Development Commands
+This repository is public. Drafts, private material and anything about private infrastructure never go in it.
 
-This repo includes both `pnpm-lock.yaml` and `package-lock.json`; prefer `pnpm` for normal development unless coordinating an npm lockfile change.
+## Commands
 
-- `pnpm dev` starts the local Next.js dev server with Turbopack.
-- `pnpm build` creates a production build.
-- `pnpm start` serves the production build after `pnpm build`.
-- `pnpm lint` runs ESLint across the repository.
+- `pnpm dev`, `pnpm build`, `pnpm start`, `pnpm lint`.
+- `pnpm build` and `pnpm lint` must pass before merging. `main` is production.
 
-## Coding Style & Naming Conventions
+## Style
 
-Write TypeScript and React components using existing App Router patterns. Use PascalCase for component exports, kebab-case for route folders, and camelCase for variables and helpers. Prefer the `@/*` path alias from `tsconfig.json` for readable root-relative imports.
+TypeScript, PascalCase components, kebab-case routes, `@/*` imports. English for everything visible on the site.
+Black, white and greys only; animate only `transform` and `opacity`; everything must be readable without JavaScript.
 
-Formatting is enforced through ESLint, Prettier, and Tailwind CSS lint rules. Keep imports grouped and alphabetized per `import/order`, and follow Tailwind class ordering.
-
-## Testing Guidelines
-
-No dedicated test framework is currently configured. Treat `pnpm lint` and `pnpm build` as required verification before submitting changes. If adding tests, place them close to the code under test or in a clear test directory, and use suffixes such as `*.test.ts` or `*.test.tsx`.
-
-## Commit & Pull Request Guidelines
-
-Recent history uses short, imperative commit subjects, sometimes with a Conventional Commits prefix such as `fix:`. Keep subjects concise, for example `fix: update navigation spacing` or `Update work page copy`.
-
-Pull requests should include a brief description, verification steps, linked issues when applicable, and screenshots or recordings for visual changes. Call out updates to static assets, lockfiles, or exported HTML.
-
-## Security & Configuration Tips
-
-Do not commit secrets or local environment files. Keep dependency bumps intentional, and run `pnpm lint` plus `pnpm build` after changes to Next.js, React, Tailwind, or lockfiles.
+Commit subjects are short and imperative.

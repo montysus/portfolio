@@ -1,0 +1,109 @@
+{
+  "slug": "autonomous-uav",
+  "title": "Autonomous UAV and digital twin",
+  "status": "completed",
+  "visibility": "published",
+  "owner": "mine",
+  "license": "Not specified",
+  "dates": {
+    "start": "2025",
+    "end": "2026-09"
+  },
+  "order": 3,
+  "featured": true,
+  "role": "Author. Final degree project, University of Málaga",
+  "collaborators": [
+    "Ricardo Vázquez (supervisor)"
+  ],
+  "tagline": "An autonomous drone designed and built from scratch, with a digital twin to test each mission before flight.",
+  "summary": "Design and control of an autonomous UAV running PX4, with a digital twin in Gazebo that uses the measured parameters of the real aircraft.",
+  "cover": {
+    "src": "/p/autonomous-uav/quarter.webp",
+    "alt": "Render of the drone from the front left",
+    "width": 1800,
+    "height": 1390,
+    "kind": "render"
+  },
+  "keyFigures": [
+    {
+      "value": "0.97 kg",
+      "label": "ready to fly, weighed",
+      "source": {
+        "label": "Repository",
+        "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN"
+      }
+    },
+    {
+      "value": "347 mm",
+      "label": "between motors",
+      "source": {
+        "label": "Repository",
+        "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN"
+      }
+    },
+    {
+      "value": "17 cm",
+      "label": "RMS error from the plan, in simulation",
+      "source": {
+        "label": "Repository",
+        "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN"
+      }
+    }
+  ],
+  "problem": "Testing autonomy on a real aircraft is slow, and any error can damage it.",
+  "contribution": "Frame design, construction of the drone, mass and inertia modelling component by component, and flight scripts in Python with MAVSDK.",
+  "how": [
+    {
+      "title": "Flight stack",
+      "text": "PX4 stabilises the aircraft and estimates its state, in the air and in simulation."
+    },
+    {
+      "title": "Digital twin",
+      "text": "The Gazebo model uses weighed masses, computed inertia and the motor layout from CAD."
+    },
+    {
+      "title": "Missions",
+      "text": "Python scripts command take-off, flight and landing over MAVLink, with geofence and battery limits."
+    },
+    {
+      "title": "Shared script",
+      "text": "All coordinates are relative to the take-off point, so a mission runs on the drone without changes."
+    }
+  ],
+  "results": {
+    "text": "In the reference run in the digital twin, the drone flew a square, an orbit, a figure eight and a helix in one mission."
+  },
+  "videos": [
+    {
+      "src": "/p/autonomous-uav/assembly.mp4",
+      "poster": "/p/autonomous-uav/assembly.webp",
+      "title": "Frame assembly",
+      "width": 1280,
+      "height": 564
+    }
+  ],
+  "repos": [
+    "MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN"
+  ],
+  "documents": [
+    {
+      "title": "Full write-up in the repository",
+      "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN#readme"
+    }
+  ],
+  "models": [
+    {
+      "src": "/p/autonomous-uav/frame.mfm",
+      "poster": "/p/autonomous-uav/frame.webp",
+      "title": "Drone frame, 347 mm between motors",
+      "thumb": "/p/autonomous-uav/top.webp"
+    }
+  ],
+  "cover2": {
+    "src": "/p/autonomous-uav/flight.webp",
+    "alt": "The real drone flying over a dry field, with hills behind",
+    "width": 1600,
+    "height": 900,
+    "kind": "photo"
+  }
+}

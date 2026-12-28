@@ -1,0 +1,9 @@
+[
+  {
+    "name": "MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN",
+    "description": "Autonomous drone system developed as a final degree project: PX4, ROS 2 and Gazebo for simulation, control and mission execution.",
+    "language": "Python",
+    "updated": "2026-11-06"
+  }
+]

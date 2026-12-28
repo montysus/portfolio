@@ -1,0 +1,71 @@
+{
+  "slug": "anvil",
+  "title": "Anvil III",
+  "status": "in-development",
+  "visibility": "published",
+  "owner": "shared",
+  "license": "All rights reserved",
+  "dates": {
+    "start": "2026-03",
+    "end": "2026-07"
+  },
+  "section": "work",
+  "order": 2,
+  "featured": true,
+  "role": "Designer, during an internship",
+  "collaborators": [
+    "Norwegian Aviation & Defense Group (NADG)",
+    "ESTA"
+  ],
+  "tagline": "A modular claw for carrying and releasing payloads from a drone.",
+  "summary": "A modular release system that fits different drones and loads, compatible with the Rotron Talon DT‑300. For defense, oil and gas, and infrastructure missions.",
+  "cover": {
+    "src": "/p/anvil/carry.webp",
+    "alt": "Render of the Anvil III claw under a drone, holding a plain metal cylinder",
+    "width": 983,
+    "height": 819,
+    "kind": "render"
+  },
+  "keyFigures": [
+    {
+      "value": "100 mm",
+      "label": "maximum aperture",
+      "source": {
+        "label": "Project brief"
+      }
+    },
+    {
+      "value": "5 kg+",
+      "label": "payload per unit",
+      "source": {
+        "label": "Project brief"
+      }
+    },
+    {
+      "value": "<1 s",
+      "label": "to release",
+      "source": {
+        "label": "Project brief"
+      }
+    }
+  ],
+  "contribution": "Engineering degree internship project, designed at the Norwegian Aviation & Defense Group (NADG) / ESTA in Sola, Norway, from March to July 2026.",
+  "how": [
+    {
+      "title": "Rail",
+      "text": "Several units share one MGN12 rail and release in sync."
+    },
+    {
+      "title": "Head",
+      "text": "The grip swaps in seconds with a removable pin."
+    },
+    {
+      "title": "Mix",
+      "text": "Different diameters can hang from the same chain."
+    },
+    {
+      "title": "Range",
+      "text": "From −26 °C to +50 °C."
+    }
+  ]
+}

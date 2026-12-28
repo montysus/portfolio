@@ -1,0 +1,145 @@
+[
+  {
+    "project": "lifevest",
+    "type": "video",
+    "title": "Life vest film",
+    "note": "The real system in flight and over the beach, with sound.",
+    "format": "MP4",
+    "url": "/p/lifevest/film.mp4",
+    "tag": "Footage"
+  },
+  {
+    "project": "lifevest",
+    "type": "video",
+    "title": "Release mechanism",
+    "note": "How the pin, the buckle and the strap free the vest.",
+    "format": "MP4",
+    "url": "/p/lifevest/release.mp4",
+    "tag": "Animation"
+  },
+  {
+    "project": "lifevest",
+    "type": "video",
+    "title": "Rescue sequence",
+    "note": "The four steps of a rescue, from the drone’s watch to the vest in the water.",
+    "format": "MP4",
+    "url": "/p/lifevest/mission.mp4",
+    "tag": "Animation"
+  },
+  {
+    "project": "anvil",
+    "type": "video",
+    "title": "Grip, lift, release",
+    "note": "The claw closing on a cylinder, lifting it and releasing it.",
+    "format": "MP4",
+    "url": "/p/anvil/grip.mp4",
+    "tag": "Animation"
+  },
+  {
+    "project": "anvil",
+    "type": "video",
+    "title": "Early version",
+    "note": "The first claw closing in CAD, March 2026. Compare it with the final design.",
+    "format": "MP4",
+    "url": "/p/anvil/first.mp4",
+    "tag": "Animation"
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "model",
+    "title": "Frame model",
+    "note": "Interactive CAD model of the frame.",
+    "format": "3D view",
+    "url": "/p/autonomous-uav/frame.mfm"
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "code",
+    "title": "Four-part mission",
+    "note": "Square, orbit, figure eight and helix, to run in the simulator.",
+    "format": "Python",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/mavsdk_commands/mision_avanzada.py",
+    "bytes": 18803
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "code",
+    "title": "Trajectory replay",
+    "note": "Sends a recorded flight to the digital twin, to compare both.",
+    "format": "Python",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/mavsdk_commands/replay_trayectoria.py",
+    "bytes": 12119
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "code",
+    "title": "Flight plots",
+    "note": "Plots path, height and error from any flight log.",
+    "format": "Python",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/mavsdk_commands/graficas_vuelo.py",
+    "bytes": 8751
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "code",
+    "title": "Mass model",
+    "note": "Adds up mass and inertia part by part, for the simulator.",
+    "format": "Python",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/simulation/tools/mass_model.py",
+    "bytes": 7366
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "code",
+    "title": "Flight from video",
+    "note": "Reconstructs the path of a drone from single-camera video.",
+    "format": "Python",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/simulation/tools/video/reconstruir.py",
+    "bytes": 8486
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "data",
+    "title": "Reference mission",
+    "note": "217 seconds in simulation, planned and flown. A reference for comparing other runs.",
+    "format": "CSV",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/vuelos/mision_20261030_175030.csv",
+    "bytes": 502751
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "data",
+    "title": "Real flight path",
+    "note": "Flight of 31 August 2025, reconstructed from video.",
+    "format": "CSV",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/vuelos/real_20250831/trayectoria_video.csv",
+    "bytes": 39430
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "data",
+    "title": "Real flight in the twin",
+    "note": "The same path, flown again in simulation.",
+    "format": "CSV",
+    "url": "https://github.com/MontyC0de/AUTONOMUS_DRONE_PX4_SELF_DESIGN/blob/main/vuelos/real_20250831/replay_gemelo.csv",
+    "bytes": 479416
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "video",
+    "title": "Test flight",
+    "note": "The real drone in the air, 31 August 2025.",
+    "format": "MP4",
+    "url": "/p/autonomous-uav/flight.mp4",
+    "tag": "Footage"
+  },
+  {
+    "project": "autonomous-uav",
+    "type": "video",
+    "title": "Frame assembly",
+    "note": "Assembly of the frame, part by part.",
+    "format": "MP4",
+    "url": "/p/autonomous-uav/assembly.mp4",
+    "tag": "Animation"
+  }
+]
