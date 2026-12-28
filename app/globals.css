@@ -65,7 +65,7 @@ ul, ol { list-style: none; }
 .marca { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
 .barra ul { list-style: none; display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .barra li a {
-  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px;
+  position: relative; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px;
   font-size: 15px; font-weight: 500; color: #b8b8b8; transition: color var(--t1);
 }
 .barra li a:hover, .barra li a[aria-current=page] { color: var(--texto); }
@@ -107,7 +107,8 @@ ul, ol { list-style: none; }
   .menu:popover-open li:nth-child(5) { animation-delay: 160ms; }
   .menu:popover-open li:nth-child(6) { animation-delay: 200ms; }
 }
-@media (max-width: 800px) {
+/* el menu completo pide unos 1010 px en espanol y en noruego: por debajo, se pliega */
+@media (max-width: 1020px) {
   .barra > ul { display: none; }
   .barra { gap: 8px; }
   .idiomas { margin: 0 0 0 auto; }
@@ -115,6 +116,7 @@ ul, ol { list-style: none; }
   .idiomas a[aria-current], .barra[data-tono=claro] .idiomas a[aria-current] { background: none; color: var(--texto); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .abre-menu { display: grid; }
 }
+@media (max-width: 350px) { .barra > .marca { gap: 8px; } .idiomas { gap: 0; } .idiomas a { min-width: 28px; padding: 0 4px; } }
 
 /* ---------- movimiento ---------- */
 @keyframes aparece { from { opacity: 0; transform: translateY(10px); } }
@@ -721,7 +723,8 @@ body:has(.estreno-ancho) .barra::before { opacity: 0; }
 .saludo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 4vw, 64px); align-items: end; }
 .saludo h1 { font-size: clamp(42px, 6.2vw, 96px); max-width: 10ch; }
 .saludo .linea { max-width: 40ch; }
-.saludo .correo { display: block; width: fit-content; margin-bottom: 16px; font-size: clamp(24px, 3.1vw, 46px); }
+.saludo .correo { display: block; width: fit-content; margin-bottom: 16px; font-size: min(8.5cqi, 46px); }
+.saludo > :last-child { container-type: inline-size; } /* el correo ocupa unas 11,4 veces su letra: asi cabe siempre en una linea */
 @media (max-width: 800px) { .saludo { grid-template-columns: minmax(0, 1fr); } }
 .carrusel { margin-top: clamp(28px, 5vh, 56px); }
 .carrusel ul { position: relative; display: flex; gap: 12px; margin-inline-end: calc(50% - 50vw); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -777,6 +780,7 @@ body:has(.estreno-ancho) .barra::before { opacity: 0; }
 .perdida img { width: min(100%, 720px); height: auto; margin-left: -4%; }
 h2 + .correo { margin-top: 28px; }
 .correo { display: inline-block; padding-block: 8px; font-size: clamp(26px, 6.2vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: 1.1; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .16em; text-decoration-color: var(--tenue); transition: text-decoration-color var(--t1); }
+@media (max-width: 350px) { .correo { font-size: 22px; } }
 .correo:hover { text-decoration-color: currentColor; }
 .redes { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 40px; align-items: center; }
 
